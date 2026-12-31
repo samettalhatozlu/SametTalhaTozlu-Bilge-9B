@@ -87,7 +87,7 @@ Bilge tabanlı on açık modelle aynı sorular ve aynı koşullar (BF16, örneks
 
 - Dört testte (5.883 soru) dokuz modele göre fark istatistiksel olarak anlamlıdır (McNemar, p < 0,001). omerahat ile fark kesin değildir (p = 0,34).
 - Talimat takibini ölçen IFEval'de omerahat, Kervan, Defne ve Talimat öndedir.
-- Ölçümü bu projenin geliştiricisi yaptı; bağımsız bir doğrulama yoktur. Ersa'nın 1.652 yanıtı otomatik okunamadı ve yanlış sayıldı.
+- Ölçümü ben yaptım; bağımsız bir doğrulama yoktur. Ersa'nın 1.652 yanıtı otomatik okunamadı ve yanlış sayıldı.
 
 ## Eğitim
 

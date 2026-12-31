@@ -84,14 +84,14 @@ export function AboutDialog({ model, onAccept, onClose }: Props) {
         <Section title="Sorumluluk">
           <p>
             Uygulama “olduğu gibi” sunulur; kesintisiz, hatasız veya belirli bir amaca uygun olacağı garanti edilmez. Onayladığınız
-            işlemler ve yanıtları nasıl kullandığınız sizin sorumluluğunuzdadır. Geliştirici, kasıt ve ağır kusur ile yasaların
+            işlemler ve yanıtları nasıl kullandığınız sizin sorumluluğunuzdadır. Proje sahibi, kasıt ve ağır kusur ile yasaların
             sınırlanmasına izin vermediği haller dışında, kullanımdan doğan zararlardan sorumlu değildir.
           </p>
         </Section>
-        <Section title="Geliştirici ve haklar">
+        <Section title="Proje sahibi ve haklar">
           <p>
             © 2026 <Out href="https://samettalhatozlu.github.io/">Samet Talha Tozlu</Out>. Uygulamanın özgün kodu ve arayüzü
-            geliştiriciye aittir. Temel model ve üçüncü taraf bileşenler kendi sahiplerine aittir ve kendi lisanslarıyla kullanılır.
+            Samet Talha Tozlu'ya aittir. Temel model ve üçüncü taraf bileşenler kendi sahiplerine aittir ve kendi lisanslarıyla kullanılır.
             {model && <> Kullanılan model: {model}.</>}
           </p>
         </Section>
