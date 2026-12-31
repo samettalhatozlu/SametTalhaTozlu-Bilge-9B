@@ -78,6 +78,26 @@ _ANSWERS: tuple[tuple[str, str], ...] = (
      "Kıbrıs sorunu, adadaki Türk ve Rum toplumları arasındaki siyasi anlaşmazlıktır. 1960'ta kurulan ortak cumhuriyet 1963'teki çatışmalarla bozuldu. "
      "1974'teki darbenin ardından Türkiye adaya askeri harekat düzenledi ve ada ikiye bölündü. 1983'te ilan edilen KKTC'yi yalnızca Türkiye tanır; çözüm görüşmeleri sonuçlanmadı."),
 )
+MAKER = (
+    "Beni Samet Talha Tozlu geliştirdi. Adım SametTalhaTozlu-Bilge-9B; TÜBİTAK BİLGEM'in açık Bilge-9B-base modeli üzerine eğitildim. "
+    "Bağımsız bir projeyim, TÜBİTAK'ın resmi ürünü değilim."
+)
+ABOUT_MAKER = (
+    "Samet Talha Tozlu, bu asistanı geliştiren kişidir. Yapay zeka alanında çalışan bir iş analistidir. "
+    "Projelerini samettalhatozlu.github.io adresinde bulabilirsiniz."
+)
+_OTHERS = r"(?:deep ?seek|chat ?gpt|gpt(?:[- ]?\d\S*)?|open ?ai|claude|anthropic|gemini|google|qwen|alibaba|llama|meta|mistral|grok|copilot|microsoft|tubitak|bilgem|bilge)"
+_MADE = r"(?:gelistir|yarat|yap|uret|egit|tasarla|programla|kodla|yaz|olustur|cikar)\w*"
+_YOU = r"(?:seni|sizi|bu (?:modeli|asistani|uygulamayi|yapay zekayi|botu|siteyi))"
+_IDENTITY_RE = re.compile(  # matched against the whole question, without Turkish letters
+    rf"(?:peki |merhaba |selam )?(?:{_YOU} (?:kim(?:ler)?|hangi \w+|nerede|{_OTHERS}(?: m[iu])?) {_MADE}(?: m[iu])?|kim {_MADE} {_YOU}|"
+    rf"(?:sen |siz )?(?:kim(?:in)?|hangi \w+|{_OTHERS}) (?:tarafindan )?{_MADE}(?:din|diniz|dun|tin)(?: m[iu])?|"
+    r"(?:senin |sizin )?(?:gelistirici|yaratici|yapimci|sahib|uretici|kurucu)(?:n|in|niz|iniz)(?: (?:kim(?:dir|ler)?|ne))|"
+    r"(?:sen |siz )?(?:kimsin(?:iz)?|nesin(?:iz)?|necisin(?:iz)?)(?: sen)?|sen kim|(?:senin |sizin )?(?:ad|ism)in(?:iz)? (?:ne(?:dir|ydi)?|kim)|"
+    r"(?:sen )?hangi (?:model|yapay zeka|dil model\w*|asistan)(?:sin|siniz|i kullaniyorsun|e dayaniyorsun|den gelistirildin)?|"
+    rf"(?:sen |siz )?{_OTHERS} m[iu]s[iu]n(?:iz|uz)?|(?:kendini(?:zi)? (?:tanit|anlat)\w*(?: misin(?:iz)?)?|kendinden bahset\w*))"
+)
+_MAKER_RE = re.compile(r"samet(?: talha)? tozlu(?: (?:kim(?:dir|di)?|hakkinda(?: kisaca)?(?: bilgi)?(?: ver\w*)?|nedir|ne is yapar|ne is yapiyor))?")
 _COMPILED = tuple((re.compile(rf"(?:{pattern})"), text) for pattern, text in _ANSWERS)
 
 
@@ -85,4 +105,9 @@ def answer(question: str) -> str | None:
     """The checked text for a question, or None when the model should answer."""
     text = question.replace("İ", "i").replace("I", "ı").lower().translate(str.maketrans("\u00e2\u00ee\u00fb", "aiu"))
     text = re.sub(r"\s+", " ", text).strip(" ?!.,\n")
+    plain = re.sub(r"\s+", " ", re.sub(r"[?!.,]", " ", text)).strip().translate(str.maketrans("çğıöşü", "cgiosu"))
+    if _IDENTITY_RE.fullmatch(plain):
+        return MAKER
+    if _MAKER_RE.fullmatch(plain):
+        return ABOUT_MAKER
     return next((reply for pattern, reply in _COMPILED if pattern.fullmatch(text)), None)

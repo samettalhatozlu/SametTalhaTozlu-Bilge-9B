@@ -527,7 +527,7 @@ def look_up(query: str, read: Reader | None = None) -> dict[str, Any] | None:
     if re.search(r"['’]n?[ıiuü]n\s", term):  # "Galata Kulesi'nin yüksekliği kaç metre": "metre" is no search word
         term = re.sub(r"\s+(?:metre|kilometre|kilo|kişi|yıl|yaş\w*|derece)\w*$", "", term)
     try:
-        found = wikipedia(term, True)
+        found = wikipedia(term, True, _asks_for_person(query))
         if found:
             found = _with_answer(found, query, read)
     except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
@@ -558,16 +558,22 @@ def subjects(query: str) -> list[str]:
     return tries
 
 
+def _asks_for_person(query: str) -> bool:
+    """ "Ali Veli kimdir?", but not "Atatürk'ün annesi kimdir?", which the page on Atatürk may answer."""
+    return bool(re.search(r"\bkim(?:dir|di)?\s*[?.!]*\s*$", query, re.IGNORECASE)) and not re.search(r"['’]n?[ıiuü]n\s", query)
+
+
 def quote_for(query: str) -> dict[str, Any] | None:
     """A quotation from the article on the subject, without any sentence written by the model."""
-    for term in subjects(query):
-        found = wikipedia(term, True)
+    person = _asks_for_person(query)
+    for term in subjects(query)[: 1 if person else None]:
+        found = wikipedia(term, True, person)
         if found and "source" in found:
             return {**found, "text": f"{PREFIX}\n\n{found['text'].removeprefix('Sorunuzun doğrudan cevabını bulamadım; ilgili madde şu:').strip()}"}
     return None
 
 
-def wikipedia(term: str, explicit: bool) -> dict[str, Any] | None:
+def wikipedia(term: str, explicit: bool, person: bool = False) -> dict[str, Any] | None:
     params = {
         "action": "query", "generator": "search", "gsrsearch": term, "gsrlimit": 3, "prop": "extracts", "exintro": 1, "explaintext": 1,
         "exsentences": 4, "exlimit": 3, "format": "json", "formatversion": 2,
@@ -580,6 +586,8 @@ def wikipedia(term: str, explicit: bool) -> dict[str, Any] | None:
         text = clean(plain_spelling(str(page.get("extract") or "")), 900)
         if "anlam ayrımı" in title or re.search(r"anlam(?:lar)?a\s+(?:da\s+)?gelebilir", text):
             continue  # a list of meanings answers nothing
+        if person and not wanted <= words and not wanted <= set(re.findall(r"\w+", fold(text))):
+            continue  # someone else who shares a part of the name
         in_title = wanted <= words or (explicit and 2 * len(wanted & words) >= len(wanted))
         if text and words and (in_title or (explicit and _mentions_all(term, f"{title} {text}"))):
             url = "https://tr.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"), safe="")
