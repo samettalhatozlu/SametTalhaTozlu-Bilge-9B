@@ -31,6 +31,8 @@ Arayüz tarayıcıda açılır: `http://127.0.0.1:8765`. Windows ve Linux'ta ilk
 
 **Deneme durumu:** macOS'ta (Apple M5, 16 GB) gerçek modelle denendi. Windows ve Linux için otomatik testler hazırdır (`.github/workflows/ci.yml`); gerçek modelle bu sistemlerde henüz denenmedi.
 
+**Kendi dosyalarınızla kullanmadan önce:** Önemli dosyalarınızın yedeğini alın ve ilk denemeyi kopyaların bulunduğu ayrı bir klasörde yapın. *Onayla* düğmesine basmadan önce yazılacak içeriği okuyun; model hata yapabilir.
+
 ## Nasıl çalışır?
 
 ```mermaid
