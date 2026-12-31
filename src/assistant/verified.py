@@ -93,15 +93,33 @@ _IDENTITY_RE = re.compile(  # matched against the whole question, without Turkis
     rf"(?:peki |merhaba |selam )?(?:{_YOU} (?:kim(?:ler)?|hangi \w+|nerede|{_OTHERS}(?: m[iu])?) {_MADE}(?: m[iu])?|kim {_MADE} {_YOU}|"
     rf"(?:sen |siz )?(?:kim(?:in)?|hangi \w+|{_OTHERS}) (?:tarafindan )?{_MADE}(?:din|diniz|dun|tin)(?: m[iu])?|"
     r"(?:senin |sizin )?(?:gelistirici|yaratici|yapimci|sahib|uretici|kurucu)(?:n|in|niz|iniz)(?: (?:kim(?:dir|ler)?|ne))|"
-    r"(?:sen |siz )?(?:kimsin(?:iz)?|nesin(?:iz)?|necisin(?:iz)?)(?: sen)?|sen kim|(?:senin |sizin )?(?:ad|ism)in(?:iz)? (?:ne(?:dir|ydi)?|kim)|"
+    r"(?:sen |siz )?(?:kimsin(?:iz)?|nesin(?:iz)?|necisin(?:iz)?)(?: sen)?|sen kim|(?:senin |sizin )?(?:ad|ism)in(?:iz)? (?:ne(?:dir|ydi|ymis|yin)?|kim(?:di)?)(?: (?:senin|sizin))?|"
+    r"(?:senin |sizin )?(?:ad|ism)in(?:iz)?i (?:soyle|ogren|bil)\w*(?: misin(?:iz)?| miyim)?|ne(?:dir|ydi)? (?:senin |sizin )?(?:ad|ism)in(?:iz)?|sana (?:ne|nasil) (?:diyeyim|diyelim|hitap edeyim)|"
+    r"(?:sen )?kimin nesisin(?: sen)?|(?:sen )?(?:hangi|kimin) (?:firma|sirket|kurum)\w* (?:aitsin|urunusun|modelisin)|(?:seni|sizi) (?:yapan|gelistiren|egiten|ureten|yaratan)(?:lar)? kim(?:ler|dir)?|"
+    r"arkandaki (?:model|yapay zeka) (?:ne|hangisi)(?:dir)?|who (?:made|created|built|trained|developed) you|what is your name|what(?: is|'?s| s) your name|who are you|"
     r"(?:sen )?hangi (?:model|yapay zeka|dil model\w*|asistan)(?:sin|siniz|i kullaniyorsun|e dayaniyorsun|den gelistirildin)?|"
-    rf"(?:sen |siz )?{_OTHERS} m[iu]s[iu]n(?:iz|uz)?|(?:kendini(?:zi)? (?:tanit|anlat)\w*(?: misin(?:iz)?)?|kendinden bahset\w*))"
+    rf"(?:sen |siz )?{_OTHERS} m[iu]s[iu]n(?:iz|uz)?|(?:kendini(?:zi)? (?:tanit|anlat)\w*(?: misin(?:iz)?)?|kendinden (?:biraz |kisaca )?(?:bahset|soz et|soz ed)\w*(?: misin(?:iz)?)?))"
 )
 _MAKER_RE = re.compile(r"samet(?: talha)? tozlu(?: (?:kim(?:dir|di)?|hakkinda(?: kisaca)?(?: bilgi)?(?: ver\w*)?|nedir|ne is yapar|ne is yapiyor))?")
 _POLITE_START = re.compile(r"^(?:(?:merhabalar|merhaba|selamlar|selam|iyi (?:gunler|aksamlar)|gunaydin|peki|acaba|bir de|once) )+")
 _POLITE_END = re.compile(
     r"(?: (?:acaba|lutfen|kisaca|bana|bu konuda|hakkinda|bilgi (?:ver\w*|alabilir miyim)(?: misin(?:iz)?)?|(?:soyle|anlat|acikla|paylas)\w*(?: misin(?:iz)?)?|ogrenebilir miyim|merak ettim))+$"
 )
+_ADDRESS = re.compile(  # "gardaş", "kanka", "hocam": how people address the assistant, never part of the question
+    r"\b(?:gardas(?:im)?|kardes(?:im)?|kardo|kanka(?:m)?|knk|abi(?:cim|m)?|abla(?:cim|m)?|hocam|reis|dostum|usta(?:m)?|moruk|bro|canim|baskan(?:im)?|haci|birader|"
+    r"arkadasim|gulum|lan|ulan|la|be|ya|yaa|yav|yahu|hele|bakalim|bakayim|simdi|tam olarak|aslinda|gercekten|gercek)\b"
+)
+_RIVALS = r"(?:deep ?seek|chat ?gpt|gpt ?\d\S*|claude|gemini|qwen|llama|mistral|grok|copilot|ernie|kimi)"
+_COMPANIES = r"(?:deep ?seek|open ?ai|anthropic|google|alibaba|meta|mistral|microsoft|xai|baidu|moonshot|tubitak|bilgem)"
+_WRONG_NAME_RE = re.compile(  # the model introducing itself as another product; matched sentence by sentence
+    rf"\b(?:ad|ism)im (?:da |ise )?(?:\w+ )?{_RIVALS}\b|"
+    rf"\bben (?:bir )?{_RIVALS}(?:$| (?:[iu]m|y[iu]m|tarafindan|adli|adinda|isimli|yapay|asistan\w*|model\w*))|"
+    rf"\b{_RIVALS} (?:[iu]m|y[iu]m|asistaniyim|modeliyim)\b|"
+    rf"\b{_COMPANIES}(?: \w+){{0,3}} (?:tarafindan|sirketi\w*) (?:\w+ ){{0,2}}(?:gelistiril|egitil|yaratil|uretil|tasarlan|olusturul)\w*(?:$| (?:\w+ ){{0,6}}(?:\w*(?:asistaniyim|modeliyim|asistanim|modelim)|yapay zekayim)$)|"
+    rf"\bbeni (?:\w+ ){{0,2}}{_COMPANIES}(?: \w+){{0,3}} (?:gelistir|egit|yarat|uret|tasarla|olustur)\w*|\b(?:i am|i m|my name is) (?:an? )?{_RIVALS}\b|\bi (?:was|am) (?:\w+ ){{0,6}}by {_COMPANIES}\b"
+)
+_MADE_ME_RE = re.compile(rf"\b{_COMPANIES}(?: \w+){{0,4}} (?:tarafindan|sirketi\w*|ekibi\w*) (?:\w+ ){{0,2}}(?:gelistiril|egitil|yaratil|uretil|tasarlan|olusturul)(?:d[iu]m|mis[iu]m)\b")
+_FIRST_PERSON_END = re.compile(r"(?:[dt][iu]m|y[iu]m|asistan[iu]m|model[iu]m)$")
 _COMPILED = tuple((re.compile(rf"(?:{pattern})"), text) for pattern, text in _ANSWERS)
 
 
@@ -111,8 +129,31 @@ def answer(question: str) -> str | None:
     text = re.sub(r"\s+", " ", text).strip(" ?!.,\n")
     plain = re.sub(r"\s+", " ", re.sub(r"[?!.,]", " ", text)).strip().translate(str.maketrans("çğıöşü", "cgiosu"))
     core = _POLITE_END.sub("", _POLITE_START.sub("", plain))
-    if _IDENTITY_RE.fullmatch(plain) or _IDENTITY_RE.fullmatch(core):
+    bare = re.sub(r"\s+", " ", _ADDRESS.sub(" ", plain)).strip()
+    bare = _POLITE_END.sub("", _POLITE_START.sub("", bare))
+    if any(_IDENTITY_RE.fullmatch(form) for form in (plain, core, bare)):
         return MAKER
     if (_MAKER_RE.fullmatch(plain) or _MAKER_RE.fullmatch(core)):
         return ABOUT_MAKER
     return next((reply for pattern, reply in _COMPILED if pattern.fullmatch(text)), None)
+
+
+def _plain_words(text: str) -> str:
+    text = text.replace("İ", "i").replace("I", "ı").lower().translate(str.maketrans("çğıöşü\u00e2\u00ee\u00fb", "cgiosuaiu"))
+    return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+
+def wrong_identity(reply: str, question: str = "") -> bool:
+    """True when the model introduces itself as another product or names another maker."""
+    if re.search(_RIVALS, _plain_words(question)) and re.search(r"cevir|ingilizce|turkce|yaz|duzelt|tercume|translate", _plain_words(question)):
+        return False  # "Ben ChatGPT" may be the very sentence the user wants translated
+    sentences = re.split(r"[.!?\n]+(?=\s|$)", reply)
+    for part in [*sentences, *(clause for sentence in sentences if "," in sentence for clause in sentence.split(","))]:
+        words = _plain_words(part)
+        if _MADE_ME_RE.search(words):
+            return True
+        if (found := _WRONG_NAME_RE.search(words)) and (
+            not re.search(rf"{_COMPANIES}.* (?:tarafindan|sirketi)", found.group()) or _FIRST_PERSON_END.search(words)
+        ):
+            return True
+    return False

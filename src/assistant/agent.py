@@ -244,6 +244,8 @@ def run_agent_task(
     seen_calls: set[tuple[str, str]] = set()
 
     def finish(text: str, steps: int, checked: bool = False, extra: dict[str, Any] | None = None) -> dict[str, Any]:
+        if not checked and not trace and verified.wrong_identity(text, user_query):
+            text, checked = verified.MAKER, True
         answer = text if checked else grounded.answer(user_query, trace) or truthful_answer(grounded.cited(user_query, with_content(text, user_query, trace), trace), trace)
         messages.append({"role": "assistant", "content": answer})
         emit({"type": "final", "text": answer, **(extra or {})})
