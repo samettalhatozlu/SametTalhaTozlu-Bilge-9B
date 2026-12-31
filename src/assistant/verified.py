@@ -98,6 +98,10 @@ _IDENTITY_RE = re.compile(  # matched against the whole question, without Turkis
     rf"(?:sen |siz )?{_OTHERS} m[iu]s[iu]n(?:iz|uz)?|(?:kendini(?:zi)? (?:tanit|anlat)\w*(?: misin(?:iz)?)?|kendinden bahset\w*))"
 )
 _MAKER_RE = re.compile(r"samet(?: talha)? tozlu(?: (?:kim(?:dir|di)?|hakkinda(?: kisaca)?(?: bilgi)?(?: ver\w*)?|nedir|ne is yapar|ne is yapiyor))?")
+_POLITE_START = re.compile(r"^(?:(?:merhabalar|merhaba|selamlar|selam|iyi (?:gunler|aksamlar)|gunaydin|peki|acaba|bir de|once) )+")
+_POLITE_END = re.compile(
+    r"(?: (?:acaba|lutfen|kisaca|bana|bu konuda|hakkinda|bilgi (?:ver\w*|alabilir miyim)(?: misin(?:iz)?)?|(?:soyle|anlat|acikla|paylas)\w*(?: misin(?:iz)?)?|ogrenebilir miyim|merak ettim))+$"
+)
 _COMPILED = tuple((re.compile(rf"(?:{pattern})"), text) for pattern, text in _ANSWERS)
 
 
@@ -106,8 +110,9 @@ def answer(question: str) -> str | None:
     text = question.replace("İ", "i").replace("I", "ı").lower().translate(str.maketrans("\u00e2\u00ee\u00fb", "aiu"))
     text = re.sub(r"\s+", " ", text).strip(" ?!.,\n")
     plain = re.sub(r"\s+", " ", re.sub(r"[?!.,]", " ", text)).strip().translate(str.maketrans("çğıöşü", "cgiosu"))
-    if _IDENTITY_RE.fullmatch(plain):
+    core = _POLITE_END.sub("", _POLITE_START.sub("", plain))
+    if _IDENTITY_RE.fullmatch(plain) or _IDENTITY_RE.fullmatch(core):
         return MAKER
-    if _MAKER_RE.fullmatch(plain):
+    if (_MAKER_RE.fullmatch(plain) or _MAKER_RE.fullmatch(core)):
         return ABOUT_MAKER
     return next((reply for pattern, reply in _COMPILED if pattern.fullmatch(text)), None)

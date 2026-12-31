@@ -7,12 +7,13 @@ from assistant import online, verified
 class IdentityTest(unittest.TestCase):
     def test_the_maker_is_named(self):
         for q in ("seni kim geliştirdi?", "Seni kim yaptı", "sen kimsin?", "Adın ne?", "Hangi modelsin?", "ChatGPT misin?", "seni DeepSeek mi geliştirdi?",
-                  "Seni hangi şirket geliştirdi?", "geliştiricin kim", "kim tarafından geliştirildin?", "Bu yapay zekayı kim yaptı?", "kendini tanıtır mısın", "seni kim gelistirdi"):  # fmt: skip
+                  "Seni hangi şirket geliştirdi?", "geliştiricin kim", "kim tarafından geliştirildin?", "Bu yapay zekayı kim yaptı?", "kendini tanıtır mısın", "seni kim gelistirdi",
+                  "Merhaba, seni kim geliştirdi bilgi verir misin?", "Selam, sen kimsin acaba?", "Seni kim yaptı söyler misin?", "Adın ne, öğrenebilir miyim?"):  # fmt: skip
             self.assertEqual(verified.answer(q), verified.MAKER, q)
         self.assertEqual(verified.answer("Samet Talha Tozlu kimdir?"), verified.ABOUT_MAKER)
 
     def test_other_questions_are_left_alone(self):
-        for q in ("Telefonu kim icat etti?", "Adım ne?", "Hangi modeli almalıyım?", "ChatGPT nedir?", "Google'ı kim kurdu?", "Samet Aybaba kimdir?", "Kendini tanıtan bir öğrenci için metin yaz"):
+        for q in ("Telefonu kim icat etti?", "Adım ne?", "Hangi modeli almalıyım?", "ChatGPT nedir?", "Google'ı kim kurdu?", "Samet Aybaba kimdir?", "Merhaba, bana bilgi verir misin?", "Sen kimsin diye soran birine ne denir?", "Seni kim geliştirdi sorusunu İngilizceye çevir", "Kendini tanıtan bir öğrenci için metin yaz"):
             self.assertIsNone(verified.answer(q), q)
 
     def test_a_person_is_never_mixed_up_with_another(self):
