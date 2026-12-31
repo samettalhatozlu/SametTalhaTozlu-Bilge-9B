@@ -78,8 +78,10 @@ def _extreme(query: str, trace: list[dict[str, Any]]) -> str | None:
         return None
     path, head, body = table
     labels = [r[0].strip() for r in body]
-    if len(set(labels)) != len(labels) or any(len(label) > _MAX_LABEL or _number(label) is not None for label in labels):
-        return None  # repeated labels would have to be added up first
+    if any(len(label) > _MAX_LABEL or _number(label) is not None for label in labels):
+        return None
+    if len(set(labels)) != len(labels):
+        return _extreme_of_groups(query, path, head, body, bool(most))
     columns = _number_columns(head, body)
     asked = [i for i in columns if _names(query, head[i])]
     columns = asked or columns
@@ -91,6 +93,33 @@ def _extreme(query: str, trace: list[dict[str, Any]]) -> str | None:
         winners = [r for r in body if _number(r[i]) == best]
         lines.append(f"en {'yüksek' if most else 'düşük'} {head[i]}: {' ve '.join(r[0].strip() for r in winners)} ({winners[0][i].strip()})")
     return f"{path} dosyasına göre " + "; ".join(lines) + "."
+
+
+def _plain(value: float) -> str:
+    return str(int(value)) if value == int(value) else f"{value:.2f}".replace(".", ",")
+
+
+def _extreme_of_groups(query: str, path: str, head: list[str], body: list[list[str]], most: bool) -> str | None:
+    """A month or product that fills several rows: the single best row and the best total are both given, since the question can mean either."""
+    numbers = _number_columns(head, body)
+    columns = [i for i in numbers if _names(query, head[i])] or numbers
+    texts = [i for i in range(len(head)) if all(_number(r[i]) is None for r in body)]
+    by = next((i for i in texts if _names(query, head[i])), 0)
+    groups = list(dict.fromkeys(r[by].strip() for r in body))
+    if len(columns) > 3 or not columns or len(groups) < 2 or "ortalama" in _lower(query):
+        return None
+    pick, word = (max, "yüksek") if most else (min, "düşük")
+    lines = []
+    for i in columns:
+        best = pick(_number(r[i]) or 0.0 for r in body)
+        rows = [", ".join(r[t].strip() for t in texts) for r in body if _number(r[i]) == best]
+        lines.append(f"- Tek satırda en {word} {head[i]}: {' ve '.join(rows)} ({_plain(best)})")
+        if re.search(r"fiyat|puan|oran|yüzde|yaş|not", _lower(head[i])):
+            continue  # adding these up would mean nothing
+        totals = {g: sum(_number(r[i]) or 0.0 for r in body if r[by].strip() == g) for g in groups}
+        best = pick(totals.values())
+        lines.append(f"- {head[by]} toplamına göre en {word} {head[i]}: {' ve '.join(g for g in groups if totals[g] == best)} ({_plain(best)})")
+    return f"{path} dosyasına göre:\n\n" + "\n".join(lines)
 
 
 def _lower(text: str) -> str:
@@ -161,7 +190,9 @@ def cited(query: str, text: str, trace: list[dict[str, Any]]) -> str:
         return text
     fold = lambda t: _lower(t).translate(str.maketrans("çğıöşü", "cgiosu"))
     stems = {w[:5] for w in re.findall(r"\w{5,}", fold(re.sub(r"\S+\.\w+\S*|dosya\w*|hangi\w*|nerede\w*", " ", query)))}
-    lines = [x.strip() for x in str(_output(trace[0]).get("content", "")).splitlines() if stems & {w[:5] for w in re.findall(r"\w{5,}", fold(x))}]
+    out = _output(trace[0])
+    content = str(out.get("content", "")).splitlines()[str(out.get("path", "")).lower().endswith(".csv") :]  # headings of a table say nothing
+    lines = [x.strip() for x in content if stems & {w[:5] for w in re.findall(r"\w{5,}", fold(x))}]
     if not 1 <= len(lines) <= 2 or any(len(x) > 200 for x in lines) or all(x in text for x in lines):
         return text
     return f"{text.rstrip()}\n\nDosyada yazan: " + " / ".join(f"“{x}”" for x in lines)

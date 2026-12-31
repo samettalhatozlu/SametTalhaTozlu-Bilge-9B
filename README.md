@@ -53,13 +53,49 @@ flowchart LR
 | `tests/` | Birim testleri ve sunucu denemesi |
 | `notebooks/` | Bilge tabanlı açık modelleri aynı sorularla karşılaştıran Colab defteri |
 
+## Ekran görüntüleri
+
+| Dosya özetleme | Tablo sorusu ve hava durumu, koyu tema |
+|---|---|
+| ![Asistan bir toplantı notunu okuyup özetliyor](docs/file-summary.jpg) | ![Asistan hava durumunu kaynağıyla veriyor ve tablodaki en yüksek tutarı buluyor](docs/table-and-weather-dark.jpg) |
+
+| Tarayıcıdaki deneme sayfası | Telefonda |
+|---|---|
+| ![Deneme sayfasında fotosentez sorusunun yanıtı](docs/demo.jpg) | <img src="docs/demo-phone.jpg" alt="Deneme sayfasının telefon görünümü" width="240"> |
+
+Görüntüler gerçek modelle alındı; dosyalardaki veriler örnektir.
+
+## Sonuçlar
+
+Bilge tabanlı on açık modelle aynı sorular ve aynı koşullar (BF16, örneksiz) kullanıldı.
+
+| Model | ARC, GSM8K, HellaSwag, PIQA ortalaması | IFEval |
+|---|---:|---:|
+| **SametTalhaTozlu** | **75,8** | 52,9 |
+| omerahat | 75,4 | 65,1 |
+| Beegy | 72,7 | 38,6 |
+| Kıvılcım | 72,5 | 52,3 |
+| Kervan | 71,1 | **69,1** |
+| Defne | 71,0 | 60,9 |
+| Talimat | 70,8 | 60,0 |
+| SBC | 70,8 | 41,1 |
+| AlicanKiraz0 | 69,3 | 41,4 |
+| Tigin | 67,8 | 33,1 |
+| Ersa | 49,0 | 38,0 |
+
+- Dört testte (5.883 soru) dokuz modele göre fark istatistiksel olarak anlamlıdır (McNemar, p < 0,001). omerahat ile fark kesin değildir (p = 0,34).
+- Talimat takibini ölçen IFEval'de omerahat, Kervan, Defne ve Talimat öndedir.
+- Ölçümü bu projenin geliştiricisi yaptı; bağımsız bir doğrulama yoktur. Ersa'nın 1.652 yanıtı otomatik okunamadı ve yanlış sayıldı.
+
+## Eğitim
+
+Model, TÜBİTAK BİLGEM'in `Bilge-9B-base` modeli üzerine Google Colab Pro'da A100 (80 GB) GPU ile LoRA kullanılarak eğitildi: 58.295 satır, iki tur, 1.880 adım. Uygulama Mac'te geliştirildi ve denendi. Ayrıntılar [model sayfasındadır](https://huggingface.co/samettalha34/SametTalhaTozlu-Bilge-9B).
+
 ## Sınırlar
 
 - Din, tarih, siyaset ve kişiler hakkında ezberden yanlış bilgi verebilir; denemelerimizde bunu gördük. Uygulama bu soruları modele sormaz; internet açıksa Vikipedi'den alıntı gösterir, kapalıysa bunu söyler.
 - Çeviride ve verilen biçime tam uymada zayıftır: 25 soruluk çeviri bölümünde 68, IFEval'de 52,9 aldı.
 - 9 milyar parametreli küçük bir modeldir ve 4 bit dağıtılır; güncel olayları bilmez.
-
-Ortak Türkçe testlerde (ARC, GSM8K, HellaSwag, PIQA) ortalama 75,8, IFEval'de 52,9 aldı. Bütün sonuçlar ve eğitim ayrıntıları model sayfasındadır.
 
 ## Geliştirme
 

@@ -15,6 +15,13 @@ class TableTest(unittest.TestCase):
         self.assertEqual(ask("En çok hangi gün satılmış?", self.SALES), "satis.csv dosyasına göre en yüksek adet: Çarşamba (15); en yüksek tutar: Salı (1720).")
         self.assertEqual(ask("Tutarı en düşük gün hangisi?", self.SALES), "satis.csv dosyasına göre en düşük tutar: Pazartesi (960).")
 
+    def test_rows_that_share_a_label(self):
+        sales = "ay,kategori,adet,tutar\nŞubat,Kahve,465,37200\nŞubat,Tatlı,410,41000\nMart,Kahve,510,40800\nMart,Tatlı,240,24000\n"
+        self.assertEqual(ask("En yüksek tutar hangi ayda?", sales), "satis.csv dosyasına göre:\n\n- Tek satırda en yüksek tutar: Şubat, Tatlı (41000)\n- ay toplamına göre en yüksek tutar: Şubat (78200)")
+        self.assertIn("kategori toplamına göre en düşük adet: Tatlı (650)", ask("Adedi en düşük kategori hangisi, adet olarak?", sales))
+        step = [{"tool": "read_text_file", "arguments": {}, "output": json.dumps({"path": "a.csv", "content": sales})}]
+        self.assertNotIn("Dosyada yazan", grounded.cited("Tutar hangi ayda arttı?", "Mart.", step))
+
     def test_count_and_sort(self):
         goods = "urun,fiyat,stok\nDefter,45,120\nKalem,15,300\nSilgi,8,75\n"
         self.assertEqual(ask("satis.csv dosyasında kaç ürün var?", goods), "satis.csv dosyasında 3 ürün var.")
