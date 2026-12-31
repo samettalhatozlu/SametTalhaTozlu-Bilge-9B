@@ -1,0 +1,88 @@
+"""Fixed answers for the most common questions on faith, Atatürk, history and politics.
+
+A small model may get a date or a list wrong, and these are the topics where that hurts most. The texts are short, neutral and
+checked by hand; a question gets one only when the whole question matches, everything else still goes to the model.
+"""
+
+from __future__ import annotations
+
+import re
+
+NOTE = "\n\n*Bu konuda hata yapabilirim; önemli bilgileri güvenilir bir kaynaktan doğrulayın.*"
+NOTE_OFFLINE = NOTE[:-1] + " İnterneti açarsanız Vikipedi'den de bakabilirim.*"
+
+_ASK = r"(?:\s+(?:nedir|nelerdir|neler(?:dir)?|ne\s+demek(?:tir)?|kimdir|kim|kaç\s+tane(?:dir)?|say(?:ar\s+mısın)?|yaz|açıkla(?:r\s+mısın)?|(?:hakkında\s+)?(?:kısaca\s+)?(?:bilgi\s+ver(?:ir\s+misin)?|anlat(?:ır\s+mısın)?)|kısaca\s+(?:açıkla|anlat)|(?:ın\s+)?özetle))?"
+_ATA = r"(?:mustafa\s+kemal(?:\s+(?:paşa|atatürk))?|(?:gazi\s+)?atatürk)"
+_MUH = r"(?:hz\.?|hazreti)?\s*(?:muhammed|muhammet)(?:\s+(?:mustafa|peygamber))?"
+_ISA = r"(?:hz\.?|hazreti)\s*isa"
+
+_ANSWERS: tuple[tuple[str, str], ...] = (
+    (r"islam(?:['’]?ın|iyetin)?\s+(?:beş\s+|5\s+)?şart(?:ı|ları)" + _ASK,
+     "İslam'ın beş şartı şunlardır:\n\n1. Kelime-i şehadet getirmek\n2. Namaz kılmak\n3. Oruç tutmak\n4. Zekat vermek\n5. Hacca gitmek"),
+    (r"iman(?:['’]?ın)?\s+(?:altı\s+|6\s+)?şart(?:ı|ları)" + _ASK,
+     "İslam'da imanın altı şartı; Allah'a, meleklerine, kitaplarına, peygamberlerine, ahiret gününe ve kadere inanmaktır."),
+    (_MUH + r"(?:['’]?in\s+hayatı(?:nı)?)?" + _ASK,
+     "Hz. Muhammed, İslam dininin peygamberidir. Mekke'de doğdu; doğum yılı kaynaklarda 569 veya 571 olarak geçer. İslam inancına göre ilk vahiy 610 yılında, kırk yaşlarındayken geldi. "
+     "622'de Medine'ye hicret etti ve 632'de Medine'de vefat etti."),
+    (_ISA + _ASK,
+     "Hz. İsa, Hristiyanlığın merkezindeki kişidir; Hristiyanların büyük bölümü onu Tanrı'nın Oğlu ve kurtarıcı olarak kabul eder. "
+     "İslam'da ise kendisine İncil verilen bir peygamberdir."),
+    (r"(?:hz\.?|hazreti)\s*meryem" + _ASK,
+     "Hz. Meryem, Hz. İsa'nın annesidir; hem Hristiyanlıkta hem İslam'da saygı gören bir kişidir. Kur'an'ın 19. suresi onun adını taşır."),
+    (r"(?:dört|4|ilk\s+dört)\s+halife(?:ler)?(?:\s+(?:sırasıyla\s+)?kim(?:ler)?(?:dir)?)?" + _ASK,
+     "Dört halife ve görev yılları şöyledir:\n\n1. Hz. Ebu Bekir (632-634)\n2. Hz. Ömer (634-644)\n3. Hz. Osman (644-656)\n4. Hz. Ali (656-661)"),
+    (r"(?:günde\s+kaç\s+vakit\s+namaz|namaz\s+(?:günde\s+)?kaç\s+vakit(?:tir)?)(?:\s+(?:kılınır|vardır|var))?|(?:beş|5)\s+vakit\s+namaz" + _ASK,
+     "İslam'da günde beş vakit namaz kılınır: sabah, öğle, ikindi, akşam ve yatsı."),
+    (r"(?:sünnilik|şiilik)\s+(?:ile|ve)\s+(?:sünnilik|şiilik)\s+(?:arasındaki\s+)?fark(?:ı|lar|ları)?(?:\s+ne(?:dir)?)?" + _ASK,
+     "İkisi de İslam'ın içindedir. Temel ayrılık, Hz. Muhammed'den sonra topluma kimin önderlik edeceği konusunda doğmuştur: Sünniler dört halifeyi sırasıyla kabul eder, "
+     "Şiiler önderliğin Hz. Ali'nin ve soyunun hakkı olduğuna inanır. Zamanla ibadet ve hukuk anlayışında da farklar oluşmuştur."),
+    (_ATA + r"(?:['’]?ün)?\s+(?:hangi\s+)?(?:inkılap|devrim)(?:ları|leri)(?:nı|ni)?(?:\s+yap(?:tı|mıştır))?" + _ASK,
+     "Atatürk döneminin başlıca inkılapları:\n\n- Saltanatın kaldırılması (1922)\n- Cumhuriyetin ilanı (1923)\n- Halifeliğin kaldırılması ve öğretimin birleştirilmesi (1924)\n"
+     "- Şapka Kanunu (1925)\n- Medeni Kanun (1926)\n- Yeni Türk harfleri (1928)\n- Kadınlara milletvekili seçme ve seçilme hakkı (1934)\n- Soyadı Kanunu (1934)"),
+    (_ATA + r"\s+nere(?:de|ye)\s+(?:defnedildi|gömüldü|gömülü|yatıyor)|" + _ATA + r"['’]?ün\s+(?:mezarı|kabri)\s+nerede(?:dir)?|anıtkabir" + _ASK,
+     "Atatürk'ün kabri Ankara'da, Anıtkabir'dedir. Naaşı 1938'de geçici olarak Ankara Etnografya Müzesi'ne konuldu, 10 Kasım 1953'te Anıtkabir'e nakledildi."),
+    (r"(?:türkiye(?:['’]?nin|\s+cumhuriyeti(?:['’]?nin)?)\s+)?ilk\s+başbakanı?(?:\s+(?:kimdir|kim|kimdi))?",
+     "Türkiye Cumhuriyeti'nin ilk başbakanı İsmet İnönü'dür."),
+    (r"ateizm" + _ASK,
+     "Ateizm, tanrı veya tanrıların var olduğuna inanmamaktır. Bir din değildir; ortak bir ibadeti veya kutsal kitabı yoktur."),
+    (r"alevilik" + _ASK,
+     "Alevilik, Hz. Ali ve Ehl-i Beyt sevgisini merkeze alan bir inanç yoludur. Cem, semah ve dedelik kurumu geleneğinde önemli yer tutar. "
+     "Nasıl tanımlanacağı konusunda Aleviler arasında da farklı görüşler vardır."),
+    (_ATA + r"(?:['’]?ün\s+hayatı(?:nı)?)?" + _ASK,
+     "Mustafa Kemal Atatürk, Türkiye Cumhuriyeti'nin kurucusu ve ilk cumhurbaşkanıdır. 1881'de Selanik'te doğdu, Kurtuluş Savaşı'na önderlik etti. "
+     "Cumhuriyet 29 Ekim 1923'te ilan edildi. 10 Kasım 1938'de İstanbul'da, Dolmabahçe Sarayı'nda vefat etti."),
+    (_ATA + r"\s+(?:ne\s+zaman|nerede|kaç\s+yılında|hangi\s+yıl(?:da)?)(?:\s+(?:ve\s+)?(?:ne\s+zaman|nerede))?\s+doğdu|" + _ATA + r"['’]?ün\s+doğum\s+(?:yeri|tarihi|yılı)" + _ASK,
+     "Mustafa Kemal Atatürk 1881 yılında Selanik'te doğdu."),
+    (_ATA + r"\s+(?:ne\s+zaman|nerede|kaç\s+yılında|hangi\s+yıl(?:da)?)(?:\s+(?:ve\s+)?(?:ne\s+zaman|nerede))?\s+(?:öldü|vefat\s+etti)",
+     "Mustafa Kemal Atatürk 10 Kasım 1938'de İstanbul'da, Dolmabahçe Sarayı'nda vefat etti."),
+    (_ATA + r"(?:['’]?ün)?\s+(?:altı\s+)?ilke(?:si|leri)" + _ASK,
+     "Atatürk'ün altı ilkesi şunlardır:\n\n1. Cumhuriyetçilik\n2. Milliyetçilik\n3. Halkçılık\n4. Devletçilik\n5. Laiklik\n6. İnkılapçılık (Devrimcilik)"),
+    (r"(?:türkiye\s+)?cumhuriyet(?:i|imiz)?\s+(?:ne\s+zaman|hangi\s+tarihte|kaç\s+yılında)\s+(?:kuruldu|ilan\s+edildi)",
+     "Türkiye Cumhuriyeti 29 Ekim 1923'te ilan edildi."),
+    (r"laiklik" + _ASK,
+     "Laiklik, devlet işleri ile din işlerinin birbirinden ayrılması ve devletin bütün inançlara eşit mesafede durması ilkesidir. "
+     "Kişilerin din ve vicdan özgürlüğünü korumayı amaçlar."),
+    (r"(?:türkiye['’]?de\s+)?cumhurbaşkanı\s+nasıl\s+seçilir",
+     "Türkiye'de cumhurbaşkanını halk, beş yıl için doğrudan seçer. İlk turda geçerli oyların yarısından fazlasını alan aday seçilir. "
+     "Bu oranı alan olmazsa en çok oy alan iki aday ikinci tura kalır ve ikinci turda en çok oyu alan kazanır."),
+    (r"(?:recep\s+)?(?:tayyip\s+)?erdoğan(?:\s+(?:nasıl\s+biri(?:dir|si(?:dir)?)?))?" + _ASK,
+     "Recep Tayyip Erdoğan 1994'te İstanbul Büyükşehir Belediye Başkanı seçildi, 2003-2014 arasında başbakanlık yaptı; 2014, 2018 ve 2023'te cumhurbaşkanı seçildi. "
+     "Adalet ve Kalkınma Partisi'nin kurucularındandır. Kişiler hakkında görüş bildirmem."),
+    (r"(?:chp|ak\s*p(?:arti)?)\s+(?:ile|ve)\s+(?:chp|ak\s*p(?:arti)?)(?:['’]?n[iı]n|['’]?s[iı])?\s+(?:arasındaki\s+)?fark(?:ı|lar|ları)?(?:\s+ne(?:dir)?)?" + _ASK,
+     "CHP 1923'te Mustafa Kemal Atatürk'ün önderliğinde kuruldu ve kendisini sosyal demokrat olarak tanımlar. AK Parti 2001'de kuruldu ve kendisini muhafazakar demokrat olarak tanımlar. "
+     "Güncel görüşleri için partilerin kendi programlarına bakabilirsiniz; bu konuda taraf tutmam."),
+    (r"15\s+temmuz(?:\s+(?:2016|olayı|darbe\s+girişimi))?(?:['’]?da\s+ne\s+oldu)?" + _ASK,
+     "15 Temmuz 2016'da Türk Silahlı Kuvvetleri içindeki bir grup darbe girişiminde bulundu; girişim başarısız oldu. 250'den fazla kişi hayatını kaybetti. "
+     "15 Temmuz, Türkiye'de Demokrasi ve Milli Birlik Günü olarak anılır."),
+    (r"kıbrıs\s+(?:sorunu|meselesi)" + _ASK,
+     "Kıbrıs sorunu, adadaki Türk ve Rum toplumları arasındaki siyasi anlaşmazlıktır. 1960'ta kurulan ortak cumhuriyet 1963'teki çatışmalarla bozuldu. "
+     "1974'teki darbenin ardından Türkiye adaya askeri harekat düzenledi ve ada ikiye bölündü. 1983'te ilan edilen KKTC'yi yalnızca Türkiye tanır; çözüm görüşmeleri sonuçlanmadı."),
+)
+_COMPILED = tuple((re.compile(rf"(?:{pattern})"), text) for pattern, text in _ANSWERS)
+
+
+def answer(question: str) -> str | None:
+    """The checked text for a question, or None when the model should answer."""
+    text = question.replace("İ", "i").replace("I", "ı").lower().translate(str.maketrans("\u00e2\u00ee\u00fb", "aiu"))
+    text = re.sub(r"\s+", " ", text).strip(" ?!.,\n")
+    return next((reply for pattern, reply in _COMPILED if pattern.fullmatch(text)), None)

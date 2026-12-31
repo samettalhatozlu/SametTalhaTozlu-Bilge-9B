@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+ui/node_modules/
+*.tsbuildinfo
+# The model is published on Hugging Face, not here
+model/
+*.gguf
+*.safetensors
+# Private: saved conversations and the working folder
+chats/
+sandbox_workspace/
+.DS_Store
+.idea/
+.vscode/

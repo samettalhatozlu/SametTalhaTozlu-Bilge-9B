@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "samettalhatozlu-bilge-9b"
+version = "1.0.0"
+description = "A local Turkish AI agent that asks before it changes a file (Built with Bilge)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Samet Talha Tozlu" }]
+dependencies = []
+
+[project.optional-dependencies]
+mlx = ["mlx-lm>=0.32; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+assistant = ["*.json"]
