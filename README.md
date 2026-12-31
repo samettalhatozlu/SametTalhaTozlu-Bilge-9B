@@ -91,6 +91,12 @@ Bilge tabanlı on açık modelle aynı sorular ve aynı koşullar (BF16, örneks
 
 Model, TÜBİTAK BİLGEM'in `Bilge-9B-base` modeli üzerine Google Colab Pro'da A100 (80 GB) GPU ile LoRA kullanılarak eğitildi: 58.295 satır, iki tur, 1.880 adım. Uygulama Mac'te geliştirildi ve denendi. Ayrıntılar [model sayfasındadır](https://huggingface.co/samettalha34/SametTalhaTozlu-Bilge-9B).
 
+## Topluluğa katkı
+
+Eğitim sırasında, araç verisi ağır basınca modelin satır başındaki "1" yerine `<tool_call>` yazabildiğini gördüm. Ölçümleri, denediklerimi ve önerilerimi Bilge-9B-base sayfasındaki [tartışmada](https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/35) paylaştım. Bu kişisel bir bulgudur, TÜBİTAK BİLGEM'in görüşü değildir.
+
+![Bilge-9B-base sayfasındaki tartışma yazısı](docs/community-finding.jpg)
+
 ## Sınırlar
 
 - Din, tarih, siyaset ve kişiler hakkında ezberden yanlış bilgi verebilir; denemelerimizde bunu gördük. Uygulama bu soruları modele sormaz; internet açıksa Vikipedi'den alıntı gösterir, kapalıysa bunu söyler.
