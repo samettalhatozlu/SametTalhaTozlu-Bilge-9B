@@ -53,6 +53,7 @@ flowchart LR
 | `ui/` | Arayüz; derlenmiş hali `ui/dist/` |
 | `launch/` | Başlatıcılar |
 | `tests/` | Birim testleri ve sunucu denemesi |
+| [`evaluation/`](evaluation/README.md) | Test soruları, model yanıtları ve puanları yeniden hesaplayan kod |
 | `notebooks/` | Bilge tabanlı açık modelleri aynı sorularla karşılaştıran Colab defteri |
 
 ## Ekran görüntüleri
