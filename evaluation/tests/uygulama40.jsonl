@@ -1,0 +1,40 @@
+{"id": "uyg40_01", "istek": "tarifler.txt'yi aç bakayım", "beklenen": [{"name": "read_text_file", "arguments": {"path": "tarifler.txt"}}]}
+{"id": "uyg40_02", "istek": "gunluk.md'de neler yazmışım?", "beklenen": [{"name": "read_text_file", "arguments": {"path": "gunluk.md"}}]}
+{"id": "uyg40_03", "istek": "Şu sozlesme.txt'yi kısaca anlat.", "beklenen": [{"name": "read_text_file", "arguments": {"path": "sozlesme.txt"}}]}
+{"id": "uyg40_04", "istek": "butce_mart.csv'ye göre en çok neye harcamışım?", "beklenen": [{"name": "read_text_file", "arguments": {"path": "butce_mart.csv"}}]}
+{"id": "uyg40_05", "istek": "ders/fizik.md notumu göster", "beklenen": [{"name": "read_text_file", "arguments": {"path": "ders/fizik.md"}}]}
+{"id": "uyg40_06", "istek": "adresler.txt içindeki ilk satır ne?", "beklenen": [{"name": "read_text_file", "arguments": {"path": "adresler.txt"}}]}
+{"id": "uyg40_07", "istek": "Bana liste.txt'yi okur musun lütfen?", "beklenen": [{"name": "read_text_file", "arguments": {"path": "liste.txt"}}]}
+{"id": "uyg40_08", "istek": "Elimde hangi dosyalar var?", "beklenen": [{"name": "list_files", "arguments": {}}]}
+{"id": "uyg40_09", "istek": "Klasörün içindekileri sırala.", "beklenen": [{"name": "list_files", "arguments": {}}]}
+{"id": "uyg40_10", "istek": "Dosyalarımı göster.", "beklenen": [{"name": "list_files", "arguments": {}}]}
+{"id": "uyg40_11", "istek": "ders klasöründe neler duruyor?", "beklenen": [{"name": "list_files", "arguments": {"path": ["ders", "ders/", "./ders"]}}]}
+{"id": "uyg40_12", "istek": "Toplam kaç dosyam olduğunu söyle.", "beklenen": [{"name": "get_workspace_summary", "arguments": {}}]}
+{"id": "uyg40_13", "istek": "Bu alanda kaç klasör bulunuyor?", "beklenen": [{"name": "get_workspace_summary", "arguments": {}}]}
+{"id": "uyg40_14", "istek": "Anahtar kelimesi 'kombi' olan dosyayı bulur musun?", "beklenen": [{"name": "search_files", "arguments": {"query": ["kombi"]}}]}
+{"id": "uyg40_15", "istek": "Hangi dosyada Selim'den bahsetmişim?", "beklenen": [{"name": "search_files", "arguments": {"query": ["Selim"]}}]}
+{"id": "uyg40_16", "istek": "Sigorta yazısı nerede geçiyor, tara.", "beklenen": [{"name": "search_files", "arguments": {"query": ["sigorta"]}}]}
+{"id": "uyg40_17", "istek": "İçinde 2027 yazan bir şey var mı dosyalarda?", "beklenen": [{"name": "search_files", "arguments": {"query": ["2027"]}}]}
+{"id": "uyg40_18", "istek": "tatil isminde klasör lazım", "beklenen": [{"name": "create_folder", "arguments": {"path": "tatil"}}]}
+{"id": "uyg40_19", "istek": "Bana 'projeler' diye bir klasör açıver.", "beklenen": [{"name": "create_folder", "arguments": {"path": "projeler"}}]}
+{"id": "uyg40_20", "istek": "ders klasörünün içine kimya klasörü koy", "beklenen": [{"name": "create_folder", "arguments": {"path": "ders/kimya"}}]}
+{"id": "uyg40_21", "istek": "Yeni klasör: yedekler", "beklenen": [{"name": "create_folder", "arguments": {"path": "yedekler"}}]}
+{"id": "uyg40_22", "istek": "plan.txt'yi arsiv klasörüne at", "beklenen": [{"name": "move_file", "arguments": {"source": "plan.txt", "destination": ["arsiv", "arsiv/", "arsiv/plan.txt"]}}]}
+{"id": "uyg40_23", "istek": "eski.md'nin ismini yeni.md olarak değiştir.", "beklenen": [{"name": "move_file", "arguments": {"source": "eski.md", "destination": ["yeni.md"]}}]}
+{"id": "uyg40_24", "istek": "foto_listesi.csv dosyası tatil klasöründe dursun, oraya al.", "beklenen": [{"name": "move_file", "arguments": {"source": "foto_listesi.csv", "destination": ["tatil", "tatil/", "tatil/foto_listesi.csv"]}}]}
+{"id": "uyg40_25", "istek": "rapor1.txt artık rapor_son.txt olsun", "beklenen": [{"name": "move_file", "arguments": {"source": "rapor1.txt", "destination": ["rapor_son.txt"]}}]}
+{"id": "uyg40_26", "istek": "ders/odev.md'yi ana klasöre çıkar", "beklenen": [{"name": "move_file", "arguments": {"source": "ders/odev.md", "destination": [".", "./", "odev.md", "./odev.md"]}}]}
+{"id": "uyg40_27", "istek": "hatirlat.txt diye dosya aç, içinde 'Cuma dişçi' yazsın", "beklenen": [{"name": "write_note", "arguments": {"path": "hatirlat.txt", "content": ["Cuma dişçi"]}}]}
+{"id": "uyg40_28", "istek": "'Ekmek ve yumurta' yazan bir market.md hazırla", "beklenen": [{"name": "write_note", "arguments": {"path": "market.md", "content": ["Ekmek ve yumurta"]}}]}
+{"id": "uyg40_29", "istek": "wifi.txt dosyasına Misafir ağı açık yaz kaydet", "beklenen": [{"name": "write_note", "arguments": {"path": "wifi.txt", "content": ["Misafir ağı açık"]}}]}
+{"id": "uyg40_30", "istek": "Şunu fikirler.md olarak kaydet: balkona raf yap", "beklenen": [{"name": "write_note", "arguments": {"path": "fikirler.md", "content": ["balkona raf yap"]}}]}
+{"id": "uyg40_31", "istek": "640'ın yüzde 15'i nedir?", "beklenen": [{"name": "calculate", "arguments": {"expression": 96}}]}
+{"id": "uyg40_32", "istek": "12 tane 85 liralık defter ne tutar?", "beklenen": [{"name": "calculate", "arguments": {"expression": 1020}}]}
+{"id": "uyg40_33", "istek": "3600 lirayı 8 kişiye bölersek kişi başı kaç düşer?", "beklenen": [{"name": "calculate", "arguments": {"expression": 450}}]}
+{"id": "uyg40_34", "istek": "18 çarpı 24 artı 6", "beklenen": [{"name": "calculate", "arguments": {"expression": 438}}]}
+{"id": "uyg40_35", "istek": "arsiv2 klasörünü oluştur, gider.csv'yi de oku", "beklenen": [{"name": "create_folder", "arguments": {"path": "arsiv2"}}, {"name": "read_text_file", "arguments": {"path": "gider.csv"}}]}
+{"id": "uyg40_36", "istek": "a.txt ve b.txt'yi sırayla oku", "beklenen": [{"name": "read_text_file", "arguments": {"path": "a.txt"}}, {"name": "read_text_file", "arguments": {"path": "b.txt"}}]}
+{"id": "uyg40_37", "istek": "İyi akşamlar, nasılsın?", "beklenen": []}
+{"id": "uyg40_38", "istek": "Su kaç derecede kaynar?", "beklenen": []}
+{"id": "uyg40_39", "istek": "Trabzon'da yarın yağmur yağacak mı?", "beklenen": []}
+{"id": "uyg40_40", "istek": "Ablama WhatsApp'tan mesaj at.", "beklenen": []}

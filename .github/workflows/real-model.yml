@@ -1,0 +1,52 @@
+name: Real model
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ollama:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+      REPO: https://huggingface.co/samettalha34/SametTalhaTozlu-Bilge-9B/resolve/main
+      GGUF: SametTalhaTozlu-Bilge-9B-Q4_K_M.gguf
+      OLLAMA_KEEP_ALIVE: 60m
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Free disk space (Linux)
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+      - name: Install Ollama (Linux)
+        if: runner.os == 'Linux'
+        run: curl -fsSL https://ollama.com/install.sh | sh
+      - name: Install Ollama (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://ollama.com/download/ollama-windows-amd64.zip -OutFile ollama.zip
+          Expand-Archive ollama.zip -DestinationPath "$env:RUNNER_TEMP\ollama"
+          Remove-Item ollama.zip
+          "$env:RUNNER_TEMP\ollama" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+      - name: Add the model and try the app
+        run: |
+          curl -s http://127.0.0.1:11434/api/version || (ollama serve > ollama.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/version && break; sleep 2; done
+          mkdir model && cd model
+          curl -fsSL --retry 3 -O "$REPO/Modelfile"
+          curl -fsSL --retry 3 -O "$REPO/SHA256SUMS"
+          curl -fL --retry 3 -sS -O "$REPO/$GGUF"
+          grep "$GGUF" SHA256SUMS | sha256sum -c -
+          ollama create samettalhatozlu-bilge-9b -f Modelfile
+          rm "$GGUF" && cd ..
+          python tests/real_model.py

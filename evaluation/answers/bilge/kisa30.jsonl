@@ -1,0 +1,30 @@
+{"id": "kisa_call_01", "calls": [{"name": "hava_durumu_getir", "arguments": {"sehir": "Ankara"}}], "raw": "<tool_call>\n{\"name\": \"hava_durumu_getir\", \"arguments\": {\"sehir\": \"Ankara\"}}\n</tool_call>"}
+{"id": "kisa_call_02", "calls": [{"name": "hava_durumu_getir", "arguments": {"sehir": "İzmir"}}], "raw": "<tool_call>\n{\"name\": \"hava_durumu_getir\", \"arguments\": {\"sehir\": \"İzmir\"}}\n</tool_call>"}
+{"id": "kisa_call_03", "calls": [{"name": "sicaklik_getir", "arguments": {"sehir": "Trabzon"}}], "raw": "<tool_call>\n{\"name\": \"sicaklik_getir\", \"arguments\": {\"sehir\": \"Trabzon\"}}\n</tool_call>"}
+{"id": "kisa_call_04", "calls": [{"name": "sicaklik_getir", "arguments": {"sehir": "Erzurum"}}], "raw": "<tool_call>\n{\"name\": \"sicaklik_getir\", \"arguments\": {\"sehir\": \"Erzurum\"}}\n</tool_call>"}
+{"id": "kisa_call_05", "calls": [{"name": "hisse_fiyati_getir", "arguments": {"sembol": "THYAO"}}], "raw": "<tool_call>\n{\"name\": \"hisse_fiyati_getir\", \"arguments\": {\"sembol\": \"THYAO\"}}\n</tool_call>"}
+{"id": "kisa_call_06", "calls": [{"name": "hisse_fiyati_getir", "arguments": {"sembol": "ASELS"}}], "raw": "<tool_call>\n{\"name\": \"hisse_fiyati_getir\", \"arguments\": {\"sembol\": \"ASELS\"}}\n</tool_call>"}
+{"id": "kisa_call_07", "calls": [{"name": "kelime_cevir", "arguments": {"kelime": "Elma", "hedef_dil": "ingilizce"}}], "raw": "<tool_call>\n{\"name\": \"kelime_cevir\", \"arguments\": {\"kelime\": \"Elma\", \"hedef_dil\": \"ingilizce\"}}\n</tool_call>"}
+{"id": "kisa_call_08", "calls": [{"name": "kelime_cevir", "arguments": {"kelime": "kitap", "hedef_dil": "almanca"}}], "raw": "<tool_call>\n{\"name\": \"kelime_cevir\", \"arguments\": {\"kelime\": \"kitap\", \"hedef_dil\": \"almanca\"}}\n</tool_call>"}
+{"id": "kisa_call_09", "calls": [], "raw": "Maalesef namaz vakitlerini getirme konusunda size yardımcı olamıyorum."}
+{"id": "kisa_call_10", "calls": [{"name": "nobetci_eczane_bul", "arguments": {"ilce": "Kadıköy"}}], "raw": "<tool_call>\n{\"name\": \"nobetci_eczane_bul\", \"arguments\": {\"ilce\": \"Kadıköy\"}}\n</tool_call>"}
+{"id": "kisa_call_11", "calls": [{"name": "siparis_durumu", "arguments": {"siparis_no": "84213"}}], "raw": "<tool_call>\n{\"name\": \"siparis_durumu\", \"arguments\": {\"siparis_no\": \"84213\"}}\n</tool_call>"}
+{"id": "kisa_call_12", "calls": [{"name": "siparis_durumu", "arguments": {"siparis_no": "5521"}}], "raw": "<tool_call>\n{\"name\": \"siparis_durumu\", \"arguments\": {\"siparis_no\": \"5521\"}}\n</tool_call>"}
+{"id": "kisa_call_13", "calls": [{"name": "alarm_kur", "arguments": {"saat": "06:45"}}], "raw": "<tool_call>\n{\"name\": \"alarm_kur\", \"arguments\": {\"saat\": \"06:45\"}}\n</tool_call>"}
+{"id": "kisa_call_14", "calls": [{"name": "alarm_kur", "arguments": {"saat": "07:30"}}], "raw": "<tool_call>\n{\"name\": \"alarm_kur\", \"arguments\": {\"saat\": \"07:30\"}}\n</tool_call>"}
+{"id": "kisa_call_15", "calls": [{"name": "sarki_cal", "arguments": {"sarki": "Gesi Bağları"}}], "raw": "<tool_call>\n{\"name\": \"sarki_cal\", \"arguments\": {\"sarki\": \"Gesi Bağları\"}}\n</tool_call>"}
+{"id": "kisa_call_16", "calls": [{"name": "akaryakit_fiyati", "arguments": {"il": "Antalya", "tur": "benzin"}}], "raw": "<tool_call>\n{\"name\": \"akaryakit_fiyati\", \"arguments\": {\"il\": \"Antalya\", \"tur\": \"benzin\"}}\n</tool_call>"}
+{"id": "kisa_call_17", "calls": [{"name": "akaryakit_fiyati", "arguments": {"il": "İstanbul", "tur": "motorin"}}], "raw": "<tool_call>\n{\"name\": \"akaryakit_fiyati\", \"arguments\": {\"il\": \"İstanbul\", \"tur\": \"motorin\"}}\n</tool_call>"}
+{"id": "kisa_call_18", "calls": [{"name": "mac_sonucu_getir", "arguments": {"takim": "Galatasaray"}}], "raw": "<tool_call>\n{\"name\": \"mac_sonucu_getir\", \"arguments\": {\"takim\": \"Galatasaray\"}}\n</tool_call>"}
+{"id": "kisa_call_19", "calls": [{"name": "isik_ac", "arguments": {"oda": "Salon"}}], "raw": "<tool_call>\n{\"name\": \"isik_ac\", \"arguments\": {\"oda\": \"Salon\"}}\n</tool_call>"}
+{"id": "kisa_call_20", "calls": [{"name": "isik_ac", "arguments": {"oda": "Mutfak"}}], "raw": "<tool_call>\n{\"name\": \"isik_ac\", \"arguments\": {\"oda\": \"Mutfak\"}}\n</tool_call>"}
+{"id": "kisa_clarify_01", "calls": [], "raw": "Tabii, size hava durumunu getirebilirim. Hangi şehrin hava durumunu öğrenmek istersiniz?"}
+{"id": "kisa_clarify_02", "calls": [], "raw": "Tabii, size yardımcı olabilirim. Hangi şehrin anlık sıcaklığını öğrenmek istersiniz?"}
+{"id": "kisa_clarify_03", "calls": [], "raw": "Tabii, size yardımcı olabilirim. Hangi hissenin fiyatını öğrenmek istersiniz?"}
+{"id": "kisa_clarify_04", "calls": [], "raw": "Tabii ki, çevirmemi istediğiniz kelimeyi ve hedef dili belirtebilir misiniz?"}
+{"id": "kisa_clarify_05", "calls": [], "raw": "Maalesef namaz vakitlerini getirme yetkim bulunmuyor. Ancak sizin için bir şehrin namaz vakitlerini getirebilirim."}
+{"id": "kisa_clarify_06", "calls": [], "raw": "Hangi il ve ilçe için nöbetçi eczaneyi öğrenmek istiyorsunuz?"}
+{"id": "kisa_clarify_07", "calls": [], "raw": "Tabii, siparişinizin durumunu kontrol edebilmem için lütfen **sipariş numaranızı** paylaşır mısınız?"}
+{"id": "kisa_clarify_08", "calls": [], "raw": "Tabii, size bir alarm kurabilirim. Lütfen kurmamı istediğiniz saati belirtebilir misiniz?"}
+{"id": "kisa_clarify_09", "calls": [], "raw": "Size yardımcı olabilmem için lütfen hangi il ve yakıt türü (benzin, motorin veya lpg) için bilgi almak istediğinizi belirtebilir misiniz?"}
+{"id": "kisa_clarify_10", "calls": [], "raw": "Tabii, hangi odadaki ışığı açmamı istersiniz?"}

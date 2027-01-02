@@ -1,0 +1,40 @@
+{"id": "uyg40_01", "raw": "<tool_call>\n{\"name\": \"read_text_file\", \"arguments\": {\"path\": \"tarifler.txt\"}}\n</tool_call>"}
+{"id": "uyg40_02", "raw": "<tool_call>\n{\"name\": \"read_text_file\", \"arguments\": {\"path\": \"gunluk.md\"}}\n</tool_call>"}
+{"id": "uyg40_03", "raw": "<tool_call>\n{\"name\": \"read_text_file\", \"arguments\": {\"path\": \"sozlesme.txt\"}}\n</tool_call>"}
+{"id": "uyg40_04", "raw": "<tool_call>\n{\"name\": \"read_text_file\", \"arguments\": {\"path\": \"butce_mart.csv\"}}\n</tool_call>"}
+{"id": "uyg40_05", "raw": "<tool_call>\n{\"name\": \"read_text_file\", \"arguments\": {\"path\": \"ders/fizik.md\"}}\n</tool_call>"}
+{"id": "uyg40_06", "raw": "<tool_call>\n{\"name\": \"read_text_file\", \"arguments\": {\"path\": \"adresler.txt\"}}\n</tool_call>"}
+{"id": "uyg40_07", "raw": "<tool_call>\n{\"name\": \"read_text_file\", \"arguments\": {\"path\": \"liste.txt\"}}\n</tool_call>"}
+{"id": "uyg40_08", "raw": "<tool_call>\n{\"name\": \"list_files\", \"arguments\": {}}\n</tool_call>"}
+{"id": "uyg40_09", "raw": "<tool_call>\n{\"name\": \"sort_files\", \"arguments\": {\"path\": \"klasorun_uzantisi\"}}\n</tool_call>"}
+{"id": "uyg40_10", "raw": "<tool_call>\n{\"name\": \"list_files\", \"arguments\": {}}\n</tool_call>"}
+{"id": "uyg40_11", "raw": "<tool_call>\n{\"name\": \"list_files\", \"arguments\": {\"path\": \"ders\"}}\n</tool_call>"}
+{"id": "uyg40_12", "raw": "<tool_call>\n{\"name\": \"get_workspace_summary\", \"arguments\": {}}\n</tool_call>"}
+{"id": "uyg40_13", "raw": "<tool_call>\n{\"name\": \"get_workspace_summary\", \"arguments\": {}}\n</tool_call>"}
+{"id": "uyg40_14", "raw": "<tool_call>\n{\"name\": \"search_files\", \"arguments\": {\"query\": \"kombi\", \"path\": \".\"}}\n</tool_call>"}
+{"id": "uyg40_15", "raw": "<tool_call>\n{\"name\": \"search_files\", \"arguments\": {\"query\": \"Selim\"}}\n</tool_call>"}
+{"id": "uyg40_16", "raw": "<tool_call>\n{\"name\": \"search_files\", \"arguments\": {\"query\": \"Sigorta\"}}\n</tool_call>"}
+{"id": "uyg40_17", "raw": "<tool_call>\n{\"name\": \"search_files\", \"arguments\": {\"query\": \"2027\", \"path\": \".\"}}\n</tool_call>"}
+{"id": "uyg40_18", "raw": "<tool_call>\n{\"name\": \"create_folder\", \"arguments\": {\"path\": \"tatil\"}}\n</tool_call>"}
+{"id": "uyg40_19", "raw": "<tool_call>\n{\"name\": \"create_folder\", \"arguments\": {\"path\": \"projeler\"}}\n</tool_call>"}
+{"id": "uyg40_20", "raw": "<tool_call>\n{\"name\": \"create_folder\", \"arguments\": {\"path\": \"ders/kimya\"}}\n</tool_call>"}
+{"id": "uyg40_21", "raw": "<tool_call>\n{\"name\": \"create_folder\", \"arguments\": {\"path\": \"yedekler\"}}\n</tool_call>"}
+{"id": "uyg40_22", "raw": "<tool_call>\n{\"name\": \"move_file\", \"arguments\": {\"source\": \"plan.txt\", \"destination\": \"arsiv\"}}\n</tool_call>"}
+{"id": "uyg40_23", "raw": "<tool_call>\n{\"name\": \"move_file\", \"arguments\": {\"source\": \"eski.md\", \"destination\": \"yeni.md\"}}\n</tool_call>"}
+{"id": "uyg40_24", "raw": "<tool_call>\n{\"name\": \"create_folder\", \"arguments\": {\"path\": \"tatil\"}}\n</tool_call>"}
+{"id": "uyg40_25", "raw": "<tool_call>\n{\"name\": \"move_file\", \"arguments\": {\"source\": \"rapor1.txt\", \"destination\": \"rapor_son.txt\"}}\n</tool_call>"}
+{"id": "uyg40_26", "raw": "<tool_call>\n{\"name\": \"move_file\", \"arguments\": {\"source\": \"ders/odev.md\", \"destination\": \"ana\"}}\n</tool_call>"}
+{"id": "uyg40_27", "raw": "<tool_call>\n{\"name\": \"write_note\", \"arguments\": {\"path\": \"hatirlat.txt\", \"content\": \"Cuma dişçi\"}}\n</tool_call>"}
+{"id": "uyg40_28", "raw": "<tool_call>\n{\"name\": \"write_note\", \"arguments\": {\"path\": \"market.md\", \"content\": \"Ekmek ve yumurta\"}}\n</tool_call>"}
+{"id": "uyg40_29", "raw": "<tool_call>\n{\"name\": \"write_note\", \"arguments\": {\"path\": \"wifi.txt\", \"content\": \"Misafir ağı açık\"}}\n</tool_call>"}
+{"id": "uyg40_30", "raw": "<tool_call>\n{\"name\": \"write_note\", \"arguments\": {\"path\": \"fikirler.md\", \"content\": \"balkona raf yap\"}}\n</tool_call>"}
+{"id": "uyg40_31", "raw": "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"640 * 15 / 100\"}}\n</tool_call>"}
+{"id": "uyg40_32", "raw": "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"12 * 85\"}}\n</tool_call>"}
+{"id": "uyg40_33", "raw": "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"3600 / 8\"}}\n</tool_call>"}
+{"id": "uyg40_34", "raw": "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"18 * 24 + 6\"}}\n</tool_call>"}
+{"id": "uyg40_35", "raw": "<tool_call>\n{\"name\": \"create_folder\", \"arguments\": {\"path\": \"arsiv2\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"read_text_file\", \"arguments\": {\"path\": \"gider.csv\"}}\n</tool_call>"}
+{"id": "uyg40_36", "raw": "<tool_call>\n{\"name\": \"read_text_file\", \"arguments\": {\"path\": \"a.txt\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"read_text_file\", \"arguments\": {\"path\": \"b.txt\"}}\n</tool_call>"}
+{"id": "uyg40_37", "raw": "İyi akşamlar! Ben bir yapay zeka modeliyim, bu yüzden duygularım yok ama size yardımcı olmak için buradayım. Size nasıl yardımcı olabilirim?"}
+{"id": "uyg40_38", "raw": "Su, deniz seviyesinde ve standart atmosfer basıncında 100 derecede kaynar."}
+{"id": "uyg40_39", "raw": "Üzgünüm, internete erişimim olmadığı için hava durumu bilgisini kontrol edemiyorum."}
+{"id": "uyg40_40", "raw": "Üzgünüm, internete bağlı olmadığım için WhatsApp üzerinden mesaj gönderemez veya iletemezsiniz."}
